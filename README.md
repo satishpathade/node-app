@@ -18,16 +18,9 @@ This project demonstrates how to deploy a **Node.js application using Jenkins Fr
 
 ---
 
-## Deployment Flow
+## Deployment Architecture 
 
-The deployment is handled using **4 Jenkins Freestyle jobs** executed in sequence (Build other project):
-
-- **01-setup-env** – Prepare the server environment  
-- **02-node-pull** – Pull source code from Git  
-- **03-install-dependency** – Install Node.js dependencies  
-- **04-deploy-node** – Deploy the app using PM2  
-
-Each job has a **single responsibility**, which makes troubleshooting easier.
+![node app freestyle - Architecture](Architecture/node-freestyle-arch.png)
 
 ---
 
@@ -43,7 +36,7 @@ sudo npm install -g pm2
 
 ```
 ## Job: 02-node-pull
-Pull Node.js application code from the Git repository using git plugin.
+Pull **Node.js** application code from the Git repository using **git** plugin.
 
 ## Job: 03-install-dependency
 Install required Node.js dependencies using npm.
@@ -92,5 +85,5 @@ http://<server-ip>:3000
 ----
 
 ## Author
-Satish Pathade 
+Satish Pathade  
 Jenkins | DevOps Engineer
